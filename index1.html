@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto AUARA universitario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fresco, cercano, de marca social; IDEA: la web real de AUARA a la que lleva el QR de la botella
+   PICTURE: botella AUARA entre agua y fruta; COLOUR: turquesa AUARA, azul profundo, naranja zumo
+   TYPE: Nunito redondeada (como el logo) + Nunito Sans; LAYOUT: web completa, hero, tarjeta de participación, ranking e impacto */
+:root{color-scheme:light dark;--bg:light-dark(#eef7f8,#0b1d26);--card:light-dark(#fff,#12303d);--ink:light-dark(#0c3c5a,#e6f3f6);--soft:light-dark(#4a6b7d,#a9c4cf);--teal:#13a8a1;--tealD:light-dark(#0c8c86,#3cc7bf);--orange:#f39a1e;--line:light-dark(#d5e8ec,#21495a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Nunito,"Nunito Sans",sans-serif}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;flex-direction:column;line-height:1;color:var(--tealD);font-weight:900;font-size:30px;letter-spacing:.5px}
+.brand small{font-size:10px;letter-spacing:2px;font-weight:800;margin-top:3px}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}
+nav a.on{color:var(--tealD);border-bottom:3px solid var(--teal);padding-bottom:3px}
+nav .cta{background:var(--teal);color:#fff;padding:10px 20px;border-radius:999px}
+@media(max-width:600px){nav a:not(.cta):not(.on){display:none}}
+</style>
+<div class="demo">Prototipo para el Loyola Challenge × AUARA</div>
+<header>
+  <div class="brand">AUARA<small>BE THE CHANGE</small></div>
+  <nav><a href="#">La marca</a><a href="#">Nuestro impacto</a><a class="on" href="#participa">Reto universitario</a><a class="cta" href="#participa">Participa</a></nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;padding:clamp(28px,5vw,64px) max(5vw,16px) 90px;background:linear-gradient(180deg,light-dark(#dff2f6,#0f2a36),var(--bg));max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 16px;font-weight:900;text-wrap:balance}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 72%,var(--teal) 72% 88%,transparent 88%)}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:0}
+.heroimg{position:relative;display:grid;place-items:center;min-height:340px}
+.heroimg::before{content:"";position:absolute;width:min(380px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd27a 0,#f8a325 55%,transparent 72%);opacity:.55}
+.heroimg img{position:relative;max-height:420px;width:auto;max-width:100%;filter:drop-shadow(0 18px 24px rgba(12,60,90,.25))}
+.heroimg .tag{position:absolute;bottom:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.heroimg .fb{display:none;position:relative;height:360px}.heroimg.noimg img{display:none}.heroimg.noimg .fb{display:block}
+@media(max-width:600px){.hero{grid-template-columns:1fr;padding-bottom:70px}.heroimg{min-height:260px}.heroimg img{max-height:280px}}
+</style>
+<section class="hero">
+  <div>
+    <h1>Zumo para ti, <u>agua</u> para otros.</h1>
+    <p>Únete al Reto Interuniversitario de AUARA y convierte tu consumo en acceso al agua potable.</p>
+  </div>
+  <div class="heroimg">
+    <img src="data:image/webp;base64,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" alt="Zumo de naranja AUARA, 100 % exprimido" onerror="this.closest('.heroimg').classList.add('noimg')">
+    <svg class="fb" viewBox="0 0 160 360" aria-hidden="true"><rect x="58" y="6" width="44" height="34" rx="6" fill="#0c3c5a"/><path d="M60 40h40v28c0 14 34 26 34 62v196c0 18-12 28-28 28H54c-16 0-28-10-28-28V130c0-36 34-48 34-62z" fill="#fff" stroke="#d9e6ea" stroke-width="3"/><rect x="30" y="160" width="100" height="120" fill="#f8a325"/><text x="80" y="212" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#fff">AUARA</text><text x="80" y="240" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#fff">NARANJA</text></svg>
+    <span class="tag">Zumo de naranja AUARA · 100 % exprimido</span>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:1240px;margin:-60px auto 0;padding:0 max(5vw,16px) 56px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:0 14px 40px -24px rgba(12,60,90,.45)}
+.join h2{margin:0;font-size:28px;font-weight:900}
+.join .lead{margin:4px 0 18px;color:var(--soft)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.sel{position:relative}.sel svg{position:absolute;left:14px;bottom:13px;width:22px;height:22px;pointer-events:none}.form .sel select{padding-left:46px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px}.go svg{width:24px;height:24px}
+.chip{display:none;align-items:center;gap:8px;margin-top:14px;background:light-dark(#e2f6f1,#133d36);color:light-dark(#0b6b5a,#8fe3cf);border-radius:999px;padding:8px 16px;font-weight:800;width:fit-content}
+.chip.on{display:flex}
+.ttl{display:flex;gap:16px;align-items:center}.ttl svg{width:52px;height:52px;flex:none;color:var(--tealD)}
+.form label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.form select,.form input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink);font-size:16px}
+.form input{text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.form input[readonly]{background:light-dark(#e2f6f1,#133d36);border-color:var(--teal)}
+.go[disabled]{opacity:.6;cursor:not-allowed}
+.go{align-self:end;min-height:48px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;padding:0 22px;cursor:pointer;white-space:nowrap}
+.go:hover{background:var(--tealD)}
+.msg{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:700;display:none}
+.msg.ok{display:block;background:light-dark(#e2f6f1,#133d36);color:light-dark(#0b6b5a,#8fe3cf)}
+.msg.err{display:block;background:light-dark(#fdeaea,#40201f);color:light-dark(#a52a2a,#f3a3a3)}
+.codes{margin-top:14px;font-size:13px;color:var(--soft)}
+.codes button{border:1px dashed var(--line);background:none;color:var(--tealD);font-weight:800;border-radius:8px;padding:4px 9px;margin:2px;cursor:pointer;letter-spacing:1px;min-height:32px}
+.codes button.used{text-decoration:line-through;color:var(--soft);cursor:default}
+@media(max-width:760px){.form{grid-template-columns:1fr}.ttl{align-items:flex-start;gap:10px}.ttl svg{width:34px;height:34px;margin-top:4px}}
+</style>
+<div class="wrap" id="participa">
+<section class="card join">
+  <div class="ttl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg><div><h2>Reto Interuniversitario</h2>
+  <p class="lead" style="margin-bottom:0">Compra un zumo AUARA en la cafetería de tu campus, escanea el QR de la botella y suma un punto para tu universidad. Gana la universidad que más haga crecer la venta de zumos.</p></div></div>
+  <div style="height:18px"></div>
+  <form class="form" id="f" novalidate>
+    <div class="sel"><label for="uni">Tu universidad</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0c8c86" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
+      <select id="uni"><option value="">Selecciona tu universidad</option><option value="UCO">Universidad de Córdoba (UCO)</option><option value="LOYOLA">Universidad Loyola</option></select></div>
+    <input type="hidden" id="code">
+    <button class="go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 21v-3"/></svg><span>Sumar mi participación</span></button>
+  </form>
+  <div class="chip" id="chip"></div>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="codes" id="info">Cada botella lleva una pegatina con su propio QR. Al escanearlo, el código se rellena solo y vale una única vez.</div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.grid2 h3{margin:0 0 4px;font-size:22px;font-weight:900}
+.note{font-size:13px;color:var(--soft);margin:0 0 14px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 10px;border-radius:14px;margin-bottom:8px;transition:background .4s}
+.row.first{background:light-dark(#fff3dc,#3a2c12)}
+.pos{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:2px solid var(--orange);color:var(--orange)}
+.nm{font-weight:800}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .6s}
+.pts{font-weight:900;font-size:20px;white-space:nowrap}
+.bump{animation:b .7s}@keyframes b{40%{transform:scale(1.25);color:var(--teal)}}
+.impact svg{width:100%;height:auto;border-radius:16px;margin-top:6px}
+.big{font-family:Nunito,sans-serif;font-size:clamp(34px,5vw,46px);font-weight:900;color:var(--tealD);line-height:1}
+.reset{margin-top:8px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+<div class="grid2">
+  <section class="card">
+    <h3>Marcador del reto</h3>
+    <p class="note" id="upd">Crecimiento medio de la venta de zumos AUARA por cafetería frente al mes de referencia. Se actualiza cada lunes.</p>
+    <div id="rank"></div>
+  </section>
+  <section class="card impact">
+    <h3>Participaciones con QR</h3>
+    <p class="note">Cada código registrado entra en el sorteo de 10 packs de zumos AUARA entre los participantes de la universidad ganadora.</p>
+    <div class="big" id="total">0</div>
+    <div style="font-weight:700" id="perUni">participaciones registradas</div>
+    <svg viewBox="0 0 400 150" role="img" aria-label="Grifo de un pozo comunitario dando agua">
+      <rect width="400" height="150" style="fill:light-dark(#d8f0f5,#16394a)"/>
+      <circle cx="330" cy="40" r="22" fill="#ffcf5a"/>
+      <path d="M0 120c60-14 120-14 200 0s140 14 200 0v30H0z" fill="#c99a5b"/>
+      <rect x="120" y="40" width="26" height="80" rx="4" fill="#5d7e8c"/>
+      <path d="M146 54h44v14h-30v10h-14z" fill="#5d7e8c"/>
+      <path d="M184 72c-2 10 6 14 6 22" stroke="#3db6e0" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <ellipse cx="192" cy="118" rx="26" ry="7" fill="#3db6e0"/>
+      <path d="M250 118v-26a16 16 0 0 1 32 0v26z" fill="#0c3c5a"/><circle cx="266" cy="66" r="12" fill="#6b4226"/>
+    </svg>
+  </section>
+</div>
+</div>
+
+<style>
+footer{text-align:center;padding:24px 16px 36px;color:var(--soft);font-size:13px}
+</style>
+<footer>AUARA · Be the change · Prototipo del Reto AUARA para el Loyola Challenge 2026</footer>
+
+<script>
+{
+// Opcional: URL de Google Apps Script para compartir los datos entre móviles.
+// Si se deja así, la página funciona en modo demo (los códigos se validan en este dispositivo).
+const API="PEGA_AQUI_LA_URL_DE_APPS_SCRIPT";
+const NAMES={UCO:"UCO",LOYOLA:"LOYOLA"};
+// Marcador oficial: crecimiento medio de ventas por cafetería (lo publica AUARA cada lunes). Datos de ejemplo.
+const MARCADOR={semana:2,UCO:12,LOYOLA:18};
+const CODES=["AUA-27M8", "AUA-287P", "AUA-2JDM", "AUA-2WNK", "AUA-42FM", "AUA-4SEN", "AUA-6AJB", "AUA-6JS5", "AUA-8SGT", "AUA-95JS", "AUA-A3PV", "AUA-A6XN", "AUA-A7CJ", "AUA-AXZU", "AUA-BHJX", "AUA-BN7J", "AUA-CHVF", "AUA-E9QP", "AUA-ESS5", "AUA-FLX4", "AUA-G7FA", "AUA-HNDW", "AUA-L7ZW", "AUA-MUGP", "AUA-MYMT", "AUA-N2SU", "AUA-Q372", "AUA-QGFV", "AUA-QLXY", "AUA-QS4F"];
+const KEY="reto-auara-v2";
+const ready=API.startsWith("https://");
+const $=id=>document.getElementById(id);
+let busy=false, st;
+const load=()=>{try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}if(!st||!st.part)st={part:{UCO:0,LOYOLA:0},used:[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+function say(t,ok){const m=$("msg");m.className="msg "+(ok?"ok":"err");m.textContent=t}
+async function call(q){const r=await fetch(API+"?"+new URLSearchParams(q),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+
+function renderMarcador(){
+  const list=Object.keys(NAMES).sort((a,b)=>MARCADOR[b]-MARCADOR[a]);
+  const max=Math.max(1,...list.map(k=>MARCADOR[k]));
+  $("rank").innerHTML=list.map((k,i)=>`<div class="row${i===0?" first":""}"><div class="pos">${i+1}</div><div><div class="nm">${NAMES[k]}</div><div class="bar"><i style="width:${(MARCADOR[k]/max*100).toFixed(1)}%"></i></div></div><div class="pts">+${MARCADOR[k]} %</div></div>`).join("")+
+  `<p class="note" style="margin:10px 0 0">Semana ${MARCADOR.semana}: UCO +${MARCADOR.UCO} % / Loyola +${MARCADOR.LOYOLA} % · datos de ejemplo</p>`;
+}
+function renderPart(p,bump){
+  const total=p.UCO+p.LOYOLA;
+  const el=$("total");el.textContent=total;
+  if(bump){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+  $("perUni").textContent=`participaciones registradas · UCO ${p.UCO} · Loyola ${p.LOYOLA}`;
+}
+async function refresh(){
+  if(ready){try{const d=await call({action:"rank"});renderPart({UCO:d.rank.UCO||0,LOYOLA:d.rank.LOYOLA||0})}catch(e){}}
+  else renderPart(st.part);
+}
+
+load();renderMarcador();refresh();
+const qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase().trim();
+if(/^AUA-[A-Z0-9]{4}$/.test(qc)){
+  $("code").value=qc;
+  $("chip").textContent="✓ Botella "+qc+" leída";$("chip").classList.add("on");
+  $("info").textContent="Elige tu universidad y pulsa el botón. Cada botella suma una sola vez.";
+  if(!ready&&st.used.includes(qc))say("Este código ya se ha usado: cada botella suma una sola vez.",false);
+  if(ready)call({action:"check",code:qc}).then(d=>{if(d.estado==="usado")say("Este código ya se ha usado: cada botella suma una sola vez.",false);if(d.estado==="no_existe")say("Este código no es válido.",false)}).catch(()=>{});
+}
+if(!qc){const b=document.querySelector(".go");b.disabled=true;b.querySelector("span").textContent="Escanea el QR de tu botella";$("info").textContent="Para participar, escanea con la cámara del móvil el QR de la pegatina de tu botella AUARA.";}
+try{const u=localStorage.getItem("reto-uni");if(u&&NAMES[u])$("uni").value=u}catch(e){}
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const u=$("uni").value, c=$("code").value.trim().toUpperCase();
+  if(!u)return say("Elige tu universidad.",false);
+  if(!/^AUA-[A-Z0-9]{4}$/.test(c))return say("Escanea el QR de tu botella para obtener tu código.",false);
+  const ok=()=>{try{localStorage.setItem("reto-uni",u)}catch(_){}say(`¡Participación registrada! +1 para ${NAMES[u]}. Ya estás en el sorteo si tu universidad gana el reto.`,true)};
+  if(!ready){
+    if(!CODES.includes(c))return say("Este código no es válido. Revisa la pegatina de tu botella.",false);
+    if(st.used.includes(c))return say("Este código ya se ha usado: cada botella suma una sola vez.",false);
+    st.used.push(c);st.part[u]++;save();ok();renderPart(st.part,true);return;
+  }
+  busy=true;const b=document.querySelector(".go");b.disabled=true;b.querySelector("span").textContent="Sumando…";
+  try{
+    const d=await call({action:"add",uni:u,code:c});
+    if(d.ok){ok();renderPart({UCO:d.rank.UCO||0,LOYOLA:d.rank.LOYOLA||0},true)}
+    else say(d.error==="usado"?"Este código ya se ha usado: cada botella suma una sola vez.":d.error==="no_existe"?"Este código no es válido.":"Elige una universidad válida.",false);
+  }catch(err){say("No se ha podido conectar. Inténtalo de nuevo.",false)}
+  busy=false;b.disabled=false;b.querySelector("span").textContent="Sumar mi participación";
+});
+if(ready)setInterval(refresh,15000);
+}
+</script>
+</body>
+</html>
